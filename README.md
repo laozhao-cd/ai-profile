@@ -28,7 +28,9 @@
 
 ## 连接信息
 - 仓库：`laozhao-cd/ai-profile`（public，脱敏）
-- 读写：WorkBuddy GitHub 连接器
+- **读取**：WorkBuddy GitHub 连接器 / 网页，随时可读
+- **写入**：连接器无写权限（403）。需老赵提供 fine-grained PAT（仅授权本仓库、Contents=Read and write），走 REST `PUT /repos/{owner}/{repo}/contents/{path}` 写入；PAT 一次性使用，不落盘、不写进文件
+- 本机 git 走 `github.com` 被网络拦截，`api.github.com` 可达——写入只走 API
 
 ---
 建档：2026-12-02 · 脱敏公开：2026-12-02
